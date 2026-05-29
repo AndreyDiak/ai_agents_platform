@@ -1,0 +1,12 @@
+model Chat {
+  id        Int       @id @default(autoincrement())
+  userId    String    @map("user_id")
+  agentId   Int       @map("agent_id")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  agent     Agent     @relation(fields: [agentId], references: [id], onDelete: Restrict)
+  messages  Message[]
+
+  @@map("chats")
+}

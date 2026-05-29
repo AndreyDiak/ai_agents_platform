@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+/* Light theme — кремовый фон и мягко-тёмный текст (референс Livo-подобная палитра) */
+:root {
+  --background: #f2e9e3;
+  --foreground: #1c1918;
+
+  --muted: #e8ddd6;
+  --muted-foreground: #6e625c;
+
+  --card: #ffffff;
+  --card-foreground: #1c1918;
+
+  --border: #ddd2cb;
+  --ring: #c2b4ab;
+
+  /* Градиент CTA / акценты — от смягчённого фиолетового к кораллу */
+  --accent-from: #7369ea;
+  --accent-middle: #c94fd4;
+  --accent-to: #ff8379;
+  --accent-gradient: linear-gradient(
+    90deg,
+    var(--accent-from) 0%,
+    var(--accent-middle) 50%,
+    var(--accent-to) 100%
+  );
+
+  --shadow-soft:
+    0 22px 45px -24px rgb(60 41 35 / 12%), 0 10px 18px -18px rgb(60 41 35 / 8%);
+
+  --agents-section-bg: #ffffff;
+  --agent-card-bg: #f8f0ec;
+}
+
+/* Тёмная тема — мягкая, без чистого чёрного (согласована с next-themes, класс .dark на html) */
+html.dark {
+  --background: #1f1b1a;
+  --foreground: #f7f1ed;
+
+  --muted: #2e2826;
+  --muted-foreground: #b5aba4;
+
+  --card: #282320;
+  --card-foreground: #f7f1ed;
+
+  --border: #3d3532;
+  --ring: #6b605a;
+
+  --accent-from: #968cf0;
+  --accent-middle: #d946ef;
+  --accent-to: #ff9d92;
+  --accent-gradient: linear-gradient(
+    90deg,
+    var(--accent-from) 0%,
+    var(--accent-middle) 50%,
+    var(--accent-to) 100%
+  );
+
+  --shadow-soft:
+    0 22px 50px -24px rgb(0 0 0 / 45%), 0 10px 22px -18px rgb(0 0 0 / 35%);
+
+  --agents-section-bg: #282320;
+  --agent-card-bg: #322c2a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --color-accent-from: var(--accent-from);
+  --color-accent-to: var(--accent-to);
+
+  --shadow-soft: var(--shadow-soft);
+
+  /* Roboto Mono — основной текст и monospace (переменная задаётся в layout через next/font) */
+  --font-sans: var(--font-roboto-mono);
+  --font-mono: var(--font-roboto-mono);
+}

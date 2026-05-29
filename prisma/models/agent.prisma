@@ -1,0 +1,27 @@
+enum SubscriptionTier {
+  FREE
+  COMFORT
+  PRO
+  ULTIMATE
+}
+
+enum AgentRole {
+  PSYCHOLOGIST
+  SCHOOL_TEACHER
+  RELATIONSHIP_FRIEND
+  ENGLISH_TEACHER
+}
+
+model Agent {
+  id               Int              @id @default(autoincrement())
+  name             String
+  description      String
+  role             AgentRole
+  subscriptionTier SubscriptionTier @default(FREE) @map("subscription_tier")
+  prompt           String           @db.Text
+  createdAt        DateTime         @default(now()) @map("created_at")
+  updatedAt        DateTime         @updatedAt @map("updated_at")
+  chats            Chat[]
+
+  @@map("agents")
+}
